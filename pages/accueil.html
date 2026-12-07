@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA STREET — Accueil (mobile 375)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F3BB3}a:hover{color:#111111}
+:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.lbl{font-family:'Space Mono',monospace;font-size:12px;line-height:1.4;text-transform:uppercase;letter-spacing:.06em}
+.mut{color:#55554F}
+.h1{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:120px;line-height:.9;text-transform:uppercase}
+.h1m{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:56px;line-height:.9;text-transform:uppercase}
+.h2{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:56px;line-height:1;text-transform:uppercase}
+.h2m{margin:0;font-family:'Anton',sans-serif;font-weight:400;font-size:32px;line-height:1;text-transform:uppercase}
+.p{margin:0;font-family:'Archivo',sans-serif;font-size:16px;line-height:1.5}
+.s{margin:0;font-family:'Archivo',sans-serif;font-size:14px;line-height:1.5;color:#55554F}
+.price{font-family:'Space Mono',monospace;font-weight:700;font-size:16px}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url(../assets/grain.svg);background-size:280px 280px;mix-blend-mode:multiply}
+.ht-fence{background-color:#E4E4DF;background-image:repeating-linear-gradient(45deg,transparent 0 15px,#111111 15px 18px),repeating-linear-gradient(-45deg,transparent 0 15px,#111111 15px 18px),radial-gradient(circle,#111111 0 1.6px,transparent 1.9px);background-size:auto,auto,6px 6px}
+.ht-shutter{background-color:#E4E4DF;background-image:repeating-linear-gradient(0deg,#111111 0 4px,transparent 4px 9px,#111111 9px 10px,transparent 10px 18px),radial-gradient(circle,#111111 0 1.4px,transparent 1.7px);background-size:auto,6px 6px}
+.ht-tiles{background-color:#E4E4DF;background-image:linear-gradient(#111111 0 3px,transparent 3px),linear-gradient(90deg,#111111 0 3px,transparent 3px),radial-gradient(circle,#111111 0 1.2px,transparent 1.5px);background-size:44px 22px,44px 22px,5px 5px}
+.ht-stairs{background-color:#E4E4DF;background-image:repeating-linear-gradient(0deg,#111111 0 3px,transparent 3px 14px),repeating-linear-gradient(-38deg,transparent 0 50px,#111111 50px 60px,transparent 60px 120px),radial-gradient(circle,#111111 0 1.5px,transparent 1.8px);background-size:auto,auto,6px 6px}
+.fade{-webkit-mask-image:linear-gradient(165deg,#000 0%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(165deg,#000 0%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.3) 100%)}
+.street{position:relative;overflow:hidden;background:#E4E4DF}
+.street .tag{position:absolute;left:0;bottom:0;background:#111111;color:#E4E4DF;padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+.tape{position:absolute;width:104px;height:30px;background:rgba(170,170,160,.6);clip-path:polygon(2% 0,98% 6%,100% 30%,97% 52%,100% 76%,98% 100%,2% 94%,4% 70%,0 46%,3% 22%);pointer-events:none;z-index:2}
+.stamp{display:inline-block;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#1F3BB3;border:2px solid #1F3BB3;padding:4px 10px;background:#E4E4DF}
+.logo{display:flex;align-items:center;justify-content:center;border:1.5px dashed #111111;font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#111111;text-decoration:none;flex-shrink:0}
+.frame{background:#E4E4DF;outline:1.5px solid #111111;position:relative;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:0;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .06s,box-shadow .06s,background-color .12s}
+.btn-p{background:#1F3BB3;color:#E4E4DF;box-shadow:3px 3px 0 #111111}
+.btn-p:hover,.btn-p.is-hover{background:#111111;color:#E4E4DF}
+.btn-p:active,.btn-p.is-pressed{box-shadow:none;transform:translate(3px,3px)}
+.btn-s{background:#111111;color:#E4E4DF}
+.btn-s:hover,.btn-s.is-hover{background:#55554F;color:#E4E4DF}
+.btn-s:active,.btn-s.is-pressed{transform:translate(3px,3px)}
+.btn-o{background:transparent;color:#111111;box-shadow:inset 0 0 0 1.5px #111111}
+.btn-o:hover,.btn-o.is-hover{background:#111111;color:#E4E4DF}
+.btn-o:active,.btn-o.is-pressed{transform:translate(3px,3px)}
+.btn-sm{height:44px;padding:0 16px;font-size:14px}
+.btn:focus-visible,.btn.is-focus{outline:2px solid #111111;outline-offset:2px}
+.btn:disabled,.btn.is-disabled{background:#D2D2CB;color:#55554F;box-shadow:none;transform:none;cursor:not-allowed}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-family:'Archivo',sans-serif;font-size:16px;font-weight:500;color:#1F3BB3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.lnk:hover,.lnk.is-hover{color:#111111;text-decoration-thickness:3px}
+.lnk:active,.lnk.is-pressed{color:#111111;background:#D2D2CB}
+.lnk:focus-visible,.lnk.is-focus{outline:2px solid #111111;outline-offset:2px}
+.lnk.is-disabled{color:#55554F;text-decoration-style:dashed;cursor:not-allowed}
+.ibtn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;color:#111111;cursor:pointer;flex-shrink:0}
+.ibtn:hover,.ibtn.is-hover{background:#111111;color:#E4E4DF}
+.ibtn:active,.ibtn.is-pressed{background:#111111;color:#E4E4DF;transform:translate(2px,2px)}
+.ibtn:focus-visible,.ibtn.is-focus{outline:2px solid #111111;outline-offset:2px}
+.ibtn:disabled,.ibtn.is-disabled{color:#55554F;background:transparent;cursor:not-allowed}
+.badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#1F3BB3;color:#E4E4DF;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;line-height:20px;text-align:center}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.ld{display:inline-flex;gap:4px}.ld i{width:6px;height:6px;background:currentColor;animation:blink .9s infinite}.ld i:nth-child(2){animation-delay:.15s}.ld i:nth-child(3){animation-delay:.3s}
+.sb{position:relative;display:flex;align-items:center;height:48px;background:#E4E4DF;box-shadow:inset 0 0 0 1.5px #55554F}
+.sb.is-focus,.sb:focus-within{box-shadow:inset 0 0 0 1.5px #111111;outline:2px solid #111111;outline-offset:2px}
+.sb input{flex:1;min-width:0;height:100%;border:0;background:transparent;font-family:'Archivo',sans-serif;font-size:16px;color:#111111;padding:0 4px;outline:none}
+.sb input::placeholder{color:#55554F;opacity:1}
+.sb .ic{width:44px;display:flex;justify-content:center;flex-shrink:0;color:#111111}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:#E4E4DF;border:0;box-shadow:inset 0 0 0 1.5px #55554F;font-family:'Space Mono',monospace;font-weight:700;font-size:16px;color:#111111;cursor:pointer;padding:0;flex-shrink:0}
+.chip:hover,.chip.is-hover{box-shadow:inset 0 0 0 1.5px #111111}
+.chip.sel{background:#111111;color:#E4E4DF;box-shadow:none}
+.chip.na{color:#55554F;text-decoration:line-through;text-decoration-thickness:1.5px;box-shadow:none;border:1.5px dashed #55554F;cursor:not-allowed}
+.chip:focus-visible,.chip.is-focus{outline:2px solid #111111;outline-offset:2px}
+.err{margin:0;display:flex;align-items:center;gap:8px;color:#1F3BB3;font-family:'Archivo',sans-serif;font-size:14px;font-weight:500;line-height:1.4}
+.okm{margin:0;display:flex;align-items:center;gap:8px;color:#111111;font-family:'Archivo',sans-serif;font-size:16px;font-weight:600}
+.step{display:inline-flex;align-items:center;background:#E4E4DF;box-shadow:inset 0 0 0 1.5px #55554F}
+.step button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#111111;cursor:pointer;padding:0}
+.step button:hover{background:#111111;color:#E4E4DF}
+.step button:focus-visible,.step .is-focus{outline:2px solid #111111;outline-offset:2px}
+.step button:disabled{color:#55554F;background:transparent;cursor:not-allowed}
+.step output{min-width:44px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:16px}
+.acc{border-bottom:1.5px solid #111111}
+.acc button{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0;border-top:1.5px solid #111111;padding:0;font-family:'Archivo',sans-serif;font-weight:600;font-size:16px;color:#111111;cursor:pointer;text-align:left}
+.acc button:hover{background:#D2D2CB}
+.acc button:focus-visible,.acc .is-focus{outline:2px solid #111111;outline-offset:-2px}
+.acc .pn{margin:0;padding:0 0 16px;font-family:'Archivo',sans-serif;font-size:16px;line-height:1.5}
+.card{position:relative;background:#E4E4DF;outline:1.5px solid #111111}
+.cl{display:flex;flex-direction:column;color:#111111;text-decoration:none}
+.cl:hover{color:#111111}
+.cl:focus-visible,.card.is-focus .cl{outline:2px solid #111111;outline-offset:4px}
+.img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#D2D2CB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#55554F}
+.cb{display:flex;flex-direction:column;gap:4px;padding:12px 12px 16px;border-top:1.5px solid #111111}
+.nm{font-family:'Archivo',sans-serif;font-weight:500;font-size:16px;line-height:1.4;text-underline-offset:3px}
+.card:hover .nm,.card.is-hover .nm{text-decoration:underline;text-decoration-thickness:1.5px}
+.fav{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#E4E4DF;border:0;border-left:1.5px solid #111111;border-bottom:1.5px solid #111111;color:#111111;cursor:pointer;padding:0;z-index:3}
+.fav:hover{background:#D2D2CB}
+.fav:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.fav.on svg{fill:#1F3BB3;color:#1F3BB3}
+.out{position:absolute;left:-10%;right:-10%;top:42%;height:40px;background:#111111;color:#E4E4DF;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg)}
+.nv{display:inline-flex;align-items:center;min-height:44px;font-family:'Space Mono',monospace;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#111111;text-decoration:none}
+.nv span{padding:4px 0;border-bottom:2px solid transparent}
+.nv:hover span{border-bottom-color:#55554F}
+.nv .on{border-bottom-color:#111111;font-weight:700}
+.mm a{display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1.5px solid #111111;font-family:'Anton',sans-serif;font-size:40px;line-height:1;text-transform:uppercase;color:#111111;text-decoration:none}
+.mm a:hover{background:#111111;color:#E4E4DF}
+.rc{font-family:'Space Mono',monospace;font-size:14px;color:#111111}
+.rc .ln{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dashed #55554F}
+.torn-b{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),96.9% 100%,93.8% calc(100% - 6px),90.6% 100%,87.5% calc(100% - 11px),84.4% 100%,81.3% calc(100% - 5px),78.1% 100%,75% calc(100% - 9px),71.9% 100%,68.8% calc(100% - 4px),65.6% 100%,62.5% calc(100% - 10px),59.4% 100%,56.3% calc(100% - 7px),53.1% 100%,50% calc(100% - 11px),46.9% 100%,43.8% calc(100% - 5px),40.6% 100%,37.5% calc(100% - 9px),34.4% 100%,31.3% calc(100% - 6px),28.1% 100%,25% calc(100% - 10px),21.9% 100%,18.8% calc(100% - 4px),15.6% 100%,12.5% calc(100% - 9px),9.4% 100%,6.3% calc(100% - 6px),3.1% 100%,0 calc(100% - 10px))}
+.bgt{background-color:transparent !important}
+.sec{display:flex;flex-direction:column;gap:16px}
+.cap{display:flex;flex-direction:column;gap:6px;border-top:1px dashed #55554F;padding-top:10px}
+
+.bars{background-image:repeating-linear-gradient(90deg,#111111 0 2px,transparent 2px 4px,#111111 4px 5px,transparent 5px 8px,#111111 8px 11px,transparent 11px 12px,#111111 12px 13px,transparent 13px 16px)}
+.torn-t{clip-path:polygon(0.00% 10px,3.12% 0px,6.25% 11px,9.38% 0px,12.50% 9px,15.62% 0px,18.75% 10px,21.88% 0px,25.00% 10px,28.12% 0px,31.25% 11px,34.38% 0px,37.50% 9px,40.62% 0px,43.75% 10px,46.88% 0px,50.00% 10px,53.12% 0px,56.25% 11px,59.38% 0px,62.50% 9px,65.62% 0px,68.75% 10px,71.88% 0px,75.00% 10px,78.12% 0px,81.25% 11px,84.38% 0px,87.50% 9px,90.62% 0px,93.75% 10px,96.88% 0px,100.00% 10px,100% 100%,0 100%)}
+.torn-tb{clip-path:polygon(0.00% 10px,3.12% 0px,6.25% 11px,9.38% 0px,12.50% 9px,15.62% 0px,18.75% 10px,21.88% 0px,25.00% 10px,28.12% 0px,31.25% 11px,34.38% 0px,37.50% 9px,40.62% 0px,43.75% 10px,46.88% 0px,50.00% 10px,53.12% 0px,56.25% 11px,59.38% 0px,62.50% 9px,65.62% 0px,68.75% 10px,71.88% 0px,75.00% 10px,78.12% 0px,81.25% 11px,84.38% 0px,87.50% 9px,90.62% 0px,93.75% 10px,96.88% 0px,100.00% 10px,100.00% calc(100% - 10px),96.88% 100%,93.75% calc(100% - 10px),90.62% 100%,87.50% calc(100% - 9px),84.38% 100%,81.25% calc(100% - 11px),78.12% 100%,75.00% calc(100% - 10px),71.88% 100%,68.75% calc(100% - 10px),65.62% 100%,62.50% calc(100% - 9px),59.38% 100%,56.25% calc(100% - 11px),53.12% 100%,50.00% calc(100% - 10px),46.88% 100%,43.75% calc(100% - 10px),40.62% 100%,37.50% calc(100% - 9px),34.38% 100%,31.25% calc(100% - 11px),28.12% 100%,25.00% calc(100% - 10px),21.88% 100%,18.75% calc(100% - 10px),15.62% 100%,12.50% calc(100% - 9px),9.38% 100%,6.25% calc(100% - 11px),3.12% 100%,0.00% calc(100% - 10px))}
+.tog{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:0;background:#E4E4DF;box-shadow:inset 0 0 0 1.5px #55554F;font-family:'Archivo',sans-serif;font-size:16px;color:#111111;cursor:pointer}
+.tog.on{background:#111111;color:#E4E4DF;box-shadow:none}
+.tog:focus-visible{outline:2px solid #111111;outline-offset:2px}
+.cbx{display:flex;align-items:center;gap:12px;min-height:44px;font-family:'Archivo',sans-serif;font-size:16px;color:#111111;cursor:pointer}
+.cbx i{width:20px;height:20px;box-shadow:inset 0 0 0 1.5px #111111;display:flex;align-items:center;justify-content:center;background:#E4E4DF}
+.cbx.on i{background:#111111;color:#E4E4DF}
+.dotb{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer}
+.dotb i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #111111}
+.dotb.on i{background:#111111}
+.dotb:focus-visible{outline:2px solid #111111;outline-offset:-4px}
+.flink{display:flex;align-items:center;min-height:44px;font-family:'Space Mono',monospace;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#111111;text-decoration:none;border-bottom:1px dashed #55554F}
+.flink:hover{background:#111111;color:#E4E4DF}
+.crumb a{color:#111111}
+.safe{padding-bottom:max(46px, calc(12px + env(safe-area-inset-bottom, 0px)))}
+.street .tag.top{top:0;bottom:auto}
+.anno{position:absolute;z-index:20;background:#111111;color:#E4E4DF;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;pointer-events:none}
+</style>
+<style>html,body{background:#D2D2CB}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="view">
+<div style="width: 375px; min-height: 100vh; margin: 0 auto; position: relative; overflow: clip; background: #E4E4DF; color: #111111; font-family: 'Archivo', sans-serif; ">
+<header style="position: sticky; top: 0; z-index: 10; height: 56px; background: #E4E4DF; border-bottom: 1px solid #111111; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 0 6px">
+  <div style="display: flex"><button type="button" class="ibtn" aria-label="Ouvrir le menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+  <a href="accueil.html" class="logo" style="width: 96px; height: 44px" aria-label="Accueil">[Logo]</a>
+  <div style="display: flex; justify-content: flex-end; gap: 8px">
+    <a href="collection.html" class="ibtn" aria-label="Rechercher"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg></a>
+    <a href="panier.html" class="ibtn" aria-label="Panier, 2 articles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="badge" aria-hidden="true">2</span></a>
+  </div>
+</header>
+<section style="padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 16px">
+  <span class="lbl" style="align-self: flex-start; background: #111111; color: #E4E4DF; padding: 4px 8px">Collection 01 — Archive N° 001</span>
+  <div style="position: relative; height: 450px">
+    <div class="street" aria-hidden="true" style="transform: rotate(-2deg); background: #E2B33F; width: 280px; height: 350px; outline: 1.5px solid #111111; position: absolute; left: 0; top: 8px"><div class="ht-stairs fade bgt" style="position: absolute; inset: 0"></div><svg viewBox="0 0 120 200" preserveAspectRatio="xMidYMax meet" style="position: absolute; left: 12%; bottom: 0; width: 76%; height: 88%" aria-hidden="true"><circle cx="60" cy="30" r="17" fill="#111111"></circle><path d="M24 74 Q60 46 96 74 L104 142 L86 145 L84 200 L36 200 L34 145 L16 142 Z" fill="#111111" opacity=".9"></path><path d="M44 60 Q60 78 76 60" fill="none" stroke="#E4E4DF" stroke-width="3"></path></svg><div class="grain"></div><div class="tag top"><span class="lbl">[Photo de rue tramée]</span><span class="lbl" style="opacity: .8">Mannequin · Collection 01</span></div></div>
+    <div class="street" aria-hidden="true" style="transform: rotate(4deg); background: #9DADBE; width: 132px; height: 165px; outline: 1.5px solid #111111; position: absolute; right: 0; top: 0"><div class="ht-fence fade bgt" style="position: absolute; inset: 0"></div><div class="grain"></div><div class="tag"><span class="lbl">[Photo de rue tramée]</span><span class="lbl" style="opacity: .8">Grillage</span></div></div>
+    <div class="tape" style="right: 40px; top: -12px; transform: rotate(-3deg); width: 80px"></div>
+    <div style="position: absolute; right: 8px; top: 250px; transform: rotate(-6deg)" aria-hidden="true"><span class="stamp">Copie conforme</span></div>
+    <div style="position: absolute; left: 0; bottom: 0; background: #111111; color: #E4E4DF; padding: 12px 16px 14px"><h1 class="h1m" style="color: #E4E4DF">La rue<br>d'abord.</h1></div>
+  </div>
+  <p class="p" style="font-size: 18px">Vêtements et accessoires urbains.</p>
+  <a class="btn btn-p" href="collection.html" style="width: 100%">Explorer la collection</a>
+</section>
+<section style="position: relative; background: #E2B33F; border-top: 1.5px solid #111111; border-bottom: 1.5px solid #111111; padding: 48px 16px; display: flex; flex-direction: column; gap: 16px">
+  <div style="position: absolute; right: 12px; top: 12px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#111111" stroke-width="1.2" aria-hidden="true"><circle cx="14" cy="14" r="7"></circle><path d="M14 0v28M0 14h28"></path></svg></div>
+  <span class="lbl">Manifeste · Archive N° 001</span>
+  <h2 class="h2m">Née dans la rue.</h2>
+  <p class="p">[Texte univers de la marque]</p>
+</section>
+<section style="padding: 40px 16px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 class="h2m">Nouvelle collection</h2><span class="lbl mut">4 / [N]</span></div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 24px"><article class="card" style="">
+  <div class="tape" style="left: -12px; top: -9px; width: 60px; height: 20px; transform: rotate(-4deg)"></div>
+  <a class="cl" href="fiche.html">
+    <div class="img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit]</span><span class="stamp" style="position: absolute; left: 8px; top: 28px; transform: rotate(-6deg); font-size: 12px; padding: 2px 6px;">Nouveau</span></div>
+    <div class="cb"><span class="lbl mut">N° [001] — [Catégorie]</span><span class="nm">[Nom du produit]</span><span class="price">[Prix]</span></div>
+  </a>
+  <button type="button" class="fav" aria-label="Ajouter aux favoris" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</article><article class="card" style="">
+  <div class="tape" style="left: -12px; top: -9px; width: 60px; height: 20px; transform: rotate(-4deg)"></div>
+  <a class="cl" href="fiche.html">
+    <div class="img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit]</span></div>
+    <div class="cb"><span class="lbl mut">N° [002] — [Catégorie]</span><span class="nm">[Nom du produit]</span><span class="price">[Prix]</span></div>
+  </a>
+  <button type="button" class="fav" aria-label="Ajouter aux favoris" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</article><article class="card" style="">
+  <div class="tape" style="left: -12px; top: -9px; width: 60px; height: 20px; transform: rotate(-4deg)"></div>
+  <a class="cl" href="fiche.html">
+    <div class="img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit]</span></div>
+    <div class="cb"><span class="lbl mut">N° [003] — [Catégorie]</span><span class="nm">[Nom du produit]</span><span class="price">[Prix]</span></div>
+  </a>
+  <button type="button" class="fav on" aria-label="Retirer des favoris" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</article><article class="card" style="">
+  <div class="tape" style="left: -12px; top: -9px; width: 60px; height: 20px; transform: rotate(-4deg)"></div>
+  <a class="cl" href="fiche.html">
+    <div class="img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit]</span></div>
+    <div class="cb"><span class="lbl mut">N° [004] — [Catégorie]</span><span class="nm">[Nom du produit]</span><span class="price">[Prix]</span></div>
+  </a>
+  <button type="button" class="fav" aria-label="Ajouter aux favoris" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</article></div>
+  <a class="btn btn-o" href="collection.html" style="width: 100%">Tout voir</a>
+</section>
+<section style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 16px">
+  <a href="collection.html" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #E7B7B4; outline: 1.5px solid #111111; color: #111111; text-decoration: none; min-height: 200px">
+    <div class="street" aria-hidden="true" style="background: #E7B7B4; border-right: 1.5px solid #111111"><div class="ht-tiles fade bgt" style="position: absolute; inset: 0"></div><div class="grain"></div></div>
+    <div style="padding: 16px; display: flex; flex-direction: column; justify-content: space-between"><span class="lbl">Catégorie 01</span><span class="h2m">Vêtements</span><span style="display: flex; justify-content: flex-end"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></div>
+  </a>
+  <a href="collection.html" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #9DADBE; outline: 1.5px solid #111111; color: #111111; text-decoration: none; min-height: 200px">
+    <div class="street" aria-hidden="true" style="background: #9DADBE; border-right: 1.5px solid #111111"><div class="ht-shutter fade bgt" style="position: absolute; inset: 0"></div><div class="grain"></div></div>
+    <div style="padding: 16px; display: flex; flex-direction: column; justify-content: space-between"><span class="lbl">Catégorie 02</span><span class="h2m">Accessoires</span><span style="display: flex; justify-content: flex-end"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></span></div>
+  </a>
+</section>
+<footer class="torn-t" style="margin: 32px 16px 24px; background: #D2D2CB; padding: 32px 16px 20px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: center"><span class="logo" style="width: 96px; height: 32px">[Logo]</span><span class="lbl">Ticket N° 001</span></div>
+  <nav aria-label="Pied de page" style="display: flex; flex-direction: column; border-top: 1.5px solid #111111"><a class="flink" href="#livraison">Livraison</a><a class="flink" href="#retours">Retours</a><a class="flink" href="#contact">Contact</a><a class="flink" href="#mentions-legales">Mentions légales</a></nav>
+  <div style="display: flex; flex-direction: column; gap: 4px; width: 200px"><div class="bars" style="height: 48px" aria-hidden="true"></div><span class="lbl">NS-01-[0001]-26</span></div>
+  <span class="lbl">Merci de ta visite · Collection 01</span>
+</footer>
+</div>
+</template>
+<script src="../assets/dc-mini.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+window.Component = Component;
+</script>
+</body>
+</html>
