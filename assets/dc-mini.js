@@ -1,7 +1,8 @@
 /*
  * dc-mini.js — tiny runtime for the Nova Street mockup pages.
  *
- * Each page holds its markup in <template id="view"> and defines
+ * Each page holds its markup in <template id="view"> (mobile, plus an
+ * optional <template id="view-desktop">) and defines
  * `window.Component`, a subclass of DCLogic whose renderVals() returns the
  * values the template binds to. Supported template syntax:
  *   {{ path }}                    text / attribute interpolation (a.b.c, true, false)
@@ -109,18 +110,26 @@
   };
   window.DCLogic = DCLogic;
 
+  // Pages may carry a second layout in <template id="view-desktop">; it is
+  // used from this width up, and the page switches live when resized.
+  var DESKTOP = window.matchMedia('(min-width: 1024px)');
+
   function boot() {
-    var tpl = document.getElementById('view');
+    var mobile = document.getElementById('view');
+    var desktop = document.getElementById('view-desktop');
     var app = document.getElementById('app');
-    if (!tpl || !app) return;
+    if (!mobile || !app) return;
     var Comp = window.Component || DCLogic;
     var inst = new Comp({});
     inst._mount = function () {
+      var tpl = desktop && DESKTOP.matches ? desktop : mobile;
+      document.documentElement.classList.toggle('is-desktop', tpl === desktop);
       var x = window.scrollX, y = window.scrollY;
       var nodes = processChildren(tpl.content, inst.renderVals() || {}, []);
       app.replaceChildren.apply(app, nodes);
       window.scrollTo(x, y);
     };
+    if (desktop) DESKTOP.addEventListener('change', function () { inst._mount(); });
     inst._mount();
   }
 

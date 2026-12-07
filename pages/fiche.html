@@ -184,6 +184,64 @@ a{color:#1F3BB3}a:hover{color:#111111}
 </sc-if>
 </div>
 </template>
+<template id="view-desktop">
+<div style="width: 1440px; min-height: 100vh; margin: 0 auto; position: relative; overflow: clip; background: #E4E4DF; color: #111111; font-family: 'Archivo', sans-serif; ">
+<header style="position: sticky; top: 0; z-index: 10; height: 72px; border-bottom: 1px solid #111111; background: #E4E4DF">
+  <div style="max-width: 1360px; height: 100%; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; gap: 48px">
+    <a href="accueil.html" class="logo" style="width: 120px; height: 44px" aria-label="Accueil">[Logo]</a>
+    <nav aria-label="Navigation principale" style="display: flex; gap: 32px"><a class="nv" href="collection.html"><span>Collection</span></a><a class="nv" href="collection.html" aria-current="page"><span class="on">Vêtements</span></a><a class="nv" href="collection.html"><span>Accessoires</span></a></nav>
+    <div style="margin-left: auto; display: flex; gap: 8px">
+      <a href="collection.html" class="ibtn" aria-label="Rechercher"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg></a>
+      <button type="button" class="ibtn" aria-label="Mon compte"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg></button>
+      <a href="panier.html" class="ibtn" aria-label="Panier, 2 articles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="badge" aria-hidden="true">2</span></a>
+    </div>
+  </div>
+</header>
+<div style="padding: 24px 80px 96px">
+  <nav class="crumb lbl" aria-label="Fil d'Ariane" style="max-width: 1280px; margin: 0 auto 24px; display: flex; gap: 8px; align-items: center"><a href="accueil.html" style="display: inline-flex; align-items: center; min-height: 44px">Accueil</a><span aria-hidden="true">/</span><a href="collection.html" style="display: inline-flex; align-items: center; min-height: 44px">Collection</a><span aria-hidden="true">/</span><a href="collection.html" style="display: inline-flex; align-items: center; min-height: 44px">Vêtements</a><span aria-hidden="true">/</span><span aria-current="page">[Nom du produit]</span></nav>
+  <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start">
+    <div style="grid-column: span 7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; position: relative">
+      <div class="img" style="outline: 1px solid #55554F"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit] · 1/3</span><span class="lbl">Couleur · fond uni</span></div><div class="img" style="outline: 1px solid #55554F"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit] · 2/3</span><span class="lbl">Couleur · fond uni</span></div><div class="img" style="outline: 1px solid #55554F"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg><span class="lbl" style="color: #111111">[Visuel produit] · 3/3</span><span class="lbl">Couleur · fond uni</span></div>
+      <div style="position: relative"><div class="street" aria-hidden="true" style="background: #E2B33F; width: 100%; height: auto; outline: 1.5px solid #111111; aspect-ratio: 4 / 5"><div class="ht-fence fade bgt" style="position: absolute; inset: 0"></div><div class="grain"></div><div class="tag"><span class="lbl">[Photo de rue tramée]</span><span class="lbl" style="opacity: .8">Grillage · décor</span></div></div><div class="tape" style="left: 30px; top: -12px; transform: rotate(-3deg)"></div></div>
+    </div>
+    <div style="grid-column: 8 / span 5; position: sticky; top: 96px"><div style="display: flex; flex-direction: column; gap: 24px">
+  <span class="lbl mut">N° [001] — [Catégorie]</span>
+  <div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-weight: 600; font-size: 24px">[Nom du produit]</h1><span class="price" style="font-size: 18px">[Prix]</span></div>
+  <p class="p">[Coupe]. [Matière]. Fait pour sortir.</p>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+  <div style="display: flex; justify-content: space-between; align-items: center"><span class="lbl" id="t-df">Taille</span><a class="lnk" href="#guide" style="font-size: 14px">Guide des tailles</a></div>
+  <div class="chips" role="radiogroup" aria-labelledby="t-df">
+    <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="6"><button type="button" role="radio" class="{{ s.cls }}" aria-checked="{{ s.checked }}" aria-disabled="{{ s.dis }}" aria-label="{{ s.aria }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for>
+  </div>
+  <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Choisis une taille d'abord.</p></sc-if>
+</div>
+  <button type="button" class="btn btn-p" style="width: 100%" onClick="{{ add }}">Ajouter au panier</button>
+  <div class="acc"><sc-for list="{{ acc }}" as="a" hint-placeholder-count="3"><div>
+  <button type="button" aria-expanded="{{ a.exp }}" onClick="{{ a.toggle }}">{{ a.title }}<sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></sc-if><sc-if value="{{ a.closed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if></button>
+  <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}"><p class="pn">{{ a.body }}</p></sc-if>
+</div></sc-for></div>
+</div></div>
+  </div>
+</div>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; z-index: 40">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(17,17,17,.5)" onClick="{{ close }}"></div>
+    <div style="position: absolute; top: 0; right: 0; bottom: 0; width: 440px"><div role="dialog" aria-label="Panier" style="display: flex; flex-direction: column; background: #E4E4DF; width: 100%; height: 100%; border-left: 1.5px solid #111111">
+  <div style="height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 16px; border-bottom: 1px solid #111111"><span class="h2m" style="font-size: 28px">Panier</span><button type="button" class="ibtn" aria-label="Fermer le panier" onClick="{{ close }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+    <p class="okm" role="status" style="padding: 12px; box-shadow: inset 0 0 0 1.5px #111111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 9.8"></path></svg>Dans ton panier.</p>
+    <div style="display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid #111111">
+  <div style="width: 80px; height: 100px; background: #D2D2CB; display: flex; align-items: center; justify-content: center; color: #55554F"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3l-5.5 3 2 4.5 2.5-1v11.5h9V9.5l2.5 1 2-4.5-5.5-3c-.5 1.5-2 2.5-3.5 2.5s-3-1-3.5-2.5z"></path></svg></div>
+  <div style="display: flex; flex-direction: column; gap: 6px"><span class="nm">[Nom du produit]</span><span class="s">Taille {{ sizeLabel }} · Quantité 1</span><span class="price">[Prix]</span></div>
+</div>
+    <a class="btn btn-p" href="panier.html" style="width: 100%">Voir le panier</a>
+    <a class="btn btn-o" href="collection.html" style="width: 100%">Continuer à explorer</a>
+  </div>
+</div></div>
+  </div>
+</sc-if>
+</div>
+</template>
 <script src="../assets/dc-mini.js"></script>
 <script>
 class Component extends DCLogic {
